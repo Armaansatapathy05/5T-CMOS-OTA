@@ -1,5 +1,5 @@
 # 5-Transistor CMOS Operational Transconductance Amplifier (5T OTA)
-
+A single-stage 5-Transistor CMOS Operational Transconductance Amplifier (OTA) designed in 250 nm CMOS technology using the gm/ID methodology and Tanner T-Spice, characterized through DC and AC analysis.
 **5-Transistor CMOS Operational Transconductance Amplifier (OTA)** designed in **250 nm CMOS technology** using **Tanner T-Spice**. Transistor sizing was performed using the **gm/ID methodology** with **gm/ID lookup tables**, followed by schematic-level optimization and validation through DC, AC, and transient simulations.
 
 ---
