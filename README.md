@@ -1,4 +1,6 @@
 # 5T OTA in 250 nm CMOS (Tanner EDA)
+A single-stage 5T OTA with a diode-connected bias transistor designed and simulated in Tanner EDA.
+![5T OTA schematic](5T_OTA_schematic.png)
 
 ## Specifications
 | Parameter | Value |
