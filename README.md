@@ -16,7 +16,7 @@ All testbenches use VDD = 2.5 V and CL = 10 pF.
 
 | Analysis | Input setup | Measured |
 |---|---|---|
-| AC, open loop | Both inputs at 1.55 V DC, with 1 V AC on Vin+ only | DC gain, −3 dB frequency, GBW, phase margin |
+| AC, open loop | Both inputs at 1.55 V DC, with 1 V AC on Vin+ only; decade sweep, 100 Hz to 10 MHz, 10 points per decade | DC gain, −3 dB frequency, GBW, phase margin |
 | DC transfer | Vin− at 1.55 V, Vin+ swept 1.50 to 1.60 V in 0.1 mV steps | Gain (slope), output swing |
 | CMRR | Both inputs at 1.55 V DC with the same 1 V AC, ideal matched devices | Common-mode gain; CMRR = Ad (dB) − Acm (dB) |
 | Transient | Unity-gain buffer (Out to Vin−); Vin+ pulse 1.35 to 1.75 V, TD = 100 ns, TR = TF = 1 ns, PW = 2 µs, PER = 4.2 µs | Rising and falling slew rate |
@@ -73,4 +73,4 @@ The 10% limits agree closely with the saturation-based theory. The 70% range is 
 Lowering VCM lowers the minimum output, while the maximum stays almost unchanged. The tail transistor has very little saturation margin at 0.775 V.
 
 ## Conclusion
-At VCM = 1.55 V the OTA gives 37.4 dB gain, 4.80 MHz GBW and 88.8° phase margin with a 10 pF load. Gain, bandwidth and slew rate agree closely with hand calculations. The high-gain output swing is 1.01 V; a lower common mode increases it, at the cost of tail-device headroom
+At VCM = 1.55 V the OTA gives 37.4 dB gain, 4.80 MHz GBW and 88.8° phase margin with a 10 pF load. Gain, bandwidth and slew rate agree closely with hand calculations. The high-gain output swing is 1.01 V; a lower common mode increases it, at the cost of tail-device headroom.
