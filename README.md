@@ -36,7 +36,7 @@ All testbenches use VDD = 2.5 V and CL = 10 pF.
 | ICMR (gain within 3 dB at upper end) | 0.8 to 2.3 V | n/a |
 | Total static power | 253.08 µW | n/a |
 
-CMRR assumes perfectly matched devices, so a fabricated circuit would be expected to do worse.
+
 
 ## AC response
 ![Bode plot](bode.png)
@@ -73,7 +73,7 @@ Gain is estimated as gm2 / (gds2 + gds4) from each operating point. The criterio
 
 ![Gain vs VCM](gain_vs_vcm.png)
 
-As VCM rises, the tail node rises and VDS of M2 shrinks. This increases gds2 and lowers the gain. It also raises the minimum output, roughly V(tail) + Vdsat2: about 0.99 V at 1.55 V, 1.63 V at 2.3 V and 1.81 V at 2.5 V.
+As VCM rises, the tail node rises and VDS of M2 shrinks. This increases gds2 and lowers the gain.
 
 Saturation limits:
 - ICMR(min) = VGS2 + Vdsat5, about 0.76 V.
