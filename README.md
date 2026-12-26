@@ -33,7 +33,7 @@ All testbenches use VDD = 2.5 V and CL = 10 pF.
 | Slew rate, rising / falling | 5.22 / 4.88 V/µs | 5.12 V/µs |
 | Common-mode gain Acm | −45.29 dB | about −43.8 dB |
 | CMRR (ideal matching) | 82.68 dB | about 81 dB |
-| ICMR (all transistors saturated) | 0.8 to 2.5 V | about 0.76 to 2.63 V |
+| ICMR (gain within 3 dB at upper end) | 0.8 to 2.3 V | n/a |
 | Total static power | 253.08 µW | n/a |
 
 CMRR assumes perfectly matched devices, so a fabricated circuit would be expected to do worse.
@@ -59,10 +59,25 @@ Vth2 = 0.572 V, |Vdsat2| = 0.149 V, |Vdsat4| = 0.111 V, Vdsat5 = 0.174 V, gm2 = 
 - Vout,min = VCM − Vth2
 
 ## Input common-mode range
-- ICMR(min) = VGS2 + Vdsat5. Using values at VCM = 0.8 V (VGS about 0.59 V, Vdsat5 = 0.171 V) gives about 0.76 V.
-- ICMR(max) = VDD − VSG3 + Vth1 = 2.5 − 0.582 + 0.708 = about 2.63 V (values at VCM = 2.5 V).
-- At VCM = 2.5 V all transistors remain saturated (M1, M2 margin 112 mV), so the upper limit is at least VDD.
-- The estimated gain gm2 / (gds2 + gds4) falls to 32.4 V/V (30.2 dB) at 2.5 V, about 7 dB below its value at 1.55 V. Saturation alone does not mean full performance.
+**Chosen ICMR: 0.8 to 2.3 V.**
+
+The transistors stay saturated beyond 2.3 V, up to at least VDD = 2.5 V. The upper limit is set at 2.3 V because gain is lost above it.
+
+| VCM | M1, M2 margin | gds2 | Estimated gain | Change |
+|---|---|---|---|---|
+| 1.55 V | 937 mV | 2.72 µS | 74.2 V/V (37.4 dB) | reference |
+| **2.3 V** | 287 mV | 4.05 µS | 57.5 V/V (35.2 dB) | −2.2 dB |
+| 2.5 V | 112 mV | 8.28 µS | 32.4 V/V (30.2 dB) | −7.2 dB |
+
+Gain is estimated as gm2 / (gds2 + gds4) from each operating point. The criterion is a drop of no more than 3 dB from the 1.55 V value.
+
+![Gain vs VCM](gain_vs_vcm.png)
+
+As VCM rises, the tail node rises and VDS of M2 shrinks. This increases gds2 and lowers the gain. It also raises the minimum output, roughly V(tail) + Vdsat2: about 0.99 V at 1.55 V, 1.63 V at 2.3 V and 1.81 V at 2.5 V.
+
+Saturation limits:
+- ICMR(min) = VGS2 + Vdsat5, about 0.76 V.
+- ICMR(max) = VDD − VSG3 + Vth1 = 2.5 − 0.582 + 0.708 = about 2.63 V, which is above the supply.
 
 ## Common-mode rejection
 CMRR = Ad − Acm = 37.39 − (−45.29) = 82.68 dB. Hand estimate: Acm ≈ gds5 / (2 gm3).
