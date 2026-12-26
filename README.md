@@ -44,6 +44,8 @@ CMRR assumes perfectly matched devices, so a fabricated circuit would be expecte
 The low-frequency gain is 37.39 dB, the −3 dB frequency 64.8 kHz, the unity-gain frequency 4.80 MHz and the phase margin 88.8°.
 
 ## Operating point
+Full device values: [operating_point.md](operating_point.md)
+
 Vout = 1.92 V, tail node = 0.837 V, ID1 = ID2 = 25.6 µA, tail current = 51.2 µA. All transistors are in saturation.
 
 Vth2 = 0.572 V, |Vdsat2| = 0.149 V, |Vdsat4| = 0.111 V, Vdsat5 = 0.174 V, gm2 = 309.9 µS, gds2 = 2.715 µS, gds4 = 1.462 µS.
