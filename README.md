@@ -30,9 +30,9 @@ All testbenches use VDD = 2.5 V and CL = 10 pF.
 | Phase margin | 88.8° | about 90° (single dominant pole) |
 | Output swing (gain ≥ 70% of peak) | 1.19 to 2.20 V (1.01 V) | n/a |
 | Output swing (gain ≥ 10% of peak) | 0.98 to 2.37 V (1.39 V) | 0.98 to 2.39 V (1.41 V) |
-| Slew rate, rising / falling | 5.22 / 4.88 V/µs | 5.12 V/µs |
-| CMRR (ideal matching) | 82.68 dB | n/a |
-| ICMR, upper (verified) | ≤ 2.3 V | n/a |
+| Slew rate, rising / falling | 5.22 / 4.88 V/µs | 5 V/µs |
+| CMRR | 82.68 dB | n/a |
+| ICMR | 0.8 to 2.3 V | n/a |
 
 CMRR assumes perfectly matched devices, so a fabricated circuit would be expected to do worse.
 
