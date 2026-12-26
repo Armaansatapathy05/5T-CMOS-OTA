@@ -30,9 +30,11 @@ All testbenches use VDD = 2.5 V and CL = 10 pF.
 | Phase margin | 88.8° | about 90° (single dominant pole) |
 | Output swing (gain ≥ 70% of peak) | 1.19 to 2.20 V (1.01 V) | n/a |
 | Output swing (gain ≥ 10% of peak) | 0.98 to 2.37 V (1.39 V) | 0.98 to 2.39 V (1.41 V) |
-| Slew rate, rising / falling | 5.22 / 4.88 V/µs | 5 V/µs |
-| CMRR | 82.68 dB | n/a |
-| ICMR | 0.8 to 2.3 V | n/a |
+| Slew rate, rising / falling | 5.22 / 4.88 V/µs | 5.12 V/µs |
+| Common-mode gain Acm | −45.29 dB | about −43.8 dB |
+| CMRR (ideal matching) | 82.68 dB | about 81 dB |
+| ICMR | 0.8 to 2.3 V | about 0.76 to 2.5 V |
+| Total static power | 253.08 µW | n/a |
 
 CMRR assumes perfectly matched devices, so a fabricated circuit would be expected to do worse.
 
@@ -53,6 +55,17 @@ Vth2 = 0.572 V, |Vdsat2| = 0.149 V, |Vdsat4| = 0.111 V, Vdsat5 = 0.174 V, gm2 = 
 - Slew rate = Itail / CL
 - Vout,max = VDD − |Vdsat4|
 - Vout,min = VCM − Vth2
+
+## Input common-mode range
+- ICMR(min) = VGS2 + Vdsat5. Using values at VCM = 0.8 V (VGS about 0.59 V, Vdsat5 = 0.171 V) gives about 0.76 V.
+- ICMR(max) = VDD − VSG3 + Vth1. Using VSG3 = 0.577 V and Vth1 = 0.572 V (from VCM = 1.55 V) gives about 2.50 V. Vth1 rises with VCM, so this is an estimate.
+- Verified range: 0.8 to 2.3 V.
+
+## Common-mode rejection
+CMRR = Ad − Acm = 37.39 − (−45.29) = 82.68 dB. Hand estimate: Acm ≈ gds5 / (2 gm3).
+
+## Power
+The VDD source delivers 101.23 µA at 2.5 V, or **253.08 µW** in total. This includes the 50 µA reference branch. The 51.23 µA tail branch alone accounts for 128.08 µW.
 
 ## Output swing
 Vin− was held at 1.55 V and Vin+ swept from 1.50 to 1.60 V in 0.1 mV steps. The gain is the slope of the curve, with a peak of 77.4 V/V at Vin+ = 1.5468 V.
