@@ -33,7 +33,7 @@ All testbenches use VDD = 2.5 V and CL = 10 pF.
 | Slew rate, rising / falling | 5.22 / 4.88 V/µs | 5.12 V/µs |
 | Common-mode gain Acm | −45.29 dB | about −43.8 dB |
 | CMRR (ideal matching) | 82.68 dB | about 81 dB |
-| ICMR | 0.8 to 2.3 V | about 0.76 to 2.5 V |
+| ICMR (all transistors saturated) | 0.8 to 2.5 V | about 0.76 to 2.63 V |
 | Total static power | 253.08 µW | n/a |
 
 CMRR assumes perfectly matched devices, so a fabricated circuit would be expected to do worse.
@@ -60,8 +60,9 @@ Vth2 = 0.572 V, |Vdsat2| = 0.149 V, |Vdsat4| = 0.111 V, Vdsat5 = 0.174 V, gm2 = 
 
 ## Input common-mode range
 - ICMR(min) = VGS2 + Vdsat5. Using values at VCM = 0.8 V (VGS about 0.59 V, Vdsat5 = 0.171 V) gives about 0.76 V.
-- ICMR(max) = VDD − VSG3 + Vth1. Using VSG3 = 0.577 V and Vth1 = 0.572 V (from VCM = 1.55 V) gives about 2.50 V. Vth1 rises with VCM, so this is an estimate.
-- Verified range: 0.8 to 2.3 V.
+- ICMR(max) = VDD − VSG3 + Vth1 = 2.5 − 0.582 + 0.708 = about 2.63 V (values at VCM = 2.5 V).
+- At VCM = 2.5 V all transistors remain saturated (M1, M2 margin 112 mV), so the upper limit is at least VDD.
+- The estimated gain gm2 / (gds2 + gds4) falls to 32.4 V/V (30.2 dB) at 2.5 V, about 7 dB below its value at 1.55 V. Saturation alone does not mean full performance.
 
 ## Common-mode rejection
 CMRR = Ad − Acm = 37.39 − (−45.29) = 82.68 dB. Hand estimate: Acm ≈ gds5 / (2 gm3).
